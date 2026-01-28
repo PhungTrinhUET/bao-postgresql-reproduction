@@ -1,3 +1,54 @@
+# Bao for PostgreSQL — Reproduction (UET / Advanced Databases)
+
+This repository reproduces key experimental findings of **Bao: Making Learned Query Optimization Practical** (SIGMOD 2021) on the IMDb workload, using the official open-source implementation.
+
+## What we reproduced
+We ran the same workload in two settings:
+
+- **PostgreSQL baseline (Bao OFF)**
+- **Bao-enabled (Bao ON)**: PostgreSQL + `pg_bao` extension, Bao server for plan selection & reward logging, periodic retraining.
+
+### Headline results (our run)
+From `report_artifacts/derived/summary_metrics.csv` (475 queries; first 25 used for warm-up/training):
+
+- Total time: **4053.03s → 2414.80s** (≈ **1.68× faster**, −40.4%)
+- Tail latency:
+  - p95: **37.01s → 11.75s** (≈ **3.15×**, −68.3%)
+  - p99: **76.11s → 28.31s** (≈ **2.69×**, −62.8%)
+
+Figures are provided in `report_artifacts/derived/`:
+- `fig_ecdf.pdf` — ECDF of latency
+- `fig_percentiles.pdf` — p50/p90/p95/p99 comparison
+- `fig_convergence.pdf` — progress over time
+
+## Repository structure
+- `bao_server/` — Bao server (plan selection, reward logging, retraining)
+- `pg_extension/` — `pg_bao` extension for PostgreSQL
+- `sample_queries/` — SQL query templates
+- `run_queries.py` — workload runner (Bao ON/OFF)
+- `analyze_logs.py` — parses logs and generates CSV + figures
+- `report_artifacts/`
+  - `raw/` — raw logs (Bao ON/OFF)
+  - `derived/` — processed CSV and PDF plots
+  - `overleaf_pack/` — convenient bundle for Overleaf upload
+
+## Environment
+See `report_artifacts/overleaf_pack/env_info.txt`.
+
+Hardware:
+- Intel Xeon E5-2680, RAM 32GB, GPU NVIDIA 2080Ti
+
+## How to run (quickstart)
+### 1) Start Bao server (host)
+```bash
+cd BaoForPostgreSQL
+source .venv_bao/bin/activate
+cd bao_server
+python3 main.py
+
+
+
+
 ![Bao loves PostgreSQL](https://github.com/LearnedSystems/BaoForPostgreSQL/blob/master/branding/bao_loves_pg.svg)
 
 This is a prototype implementation of Bao for PostgreSQL. Bao is a learned query optimizer that learns to "steer" the PostgreSQL optimizer by issuing coarse-grained query hints. For more information about Bao, [check out the paper](https://rm.cab/bao).

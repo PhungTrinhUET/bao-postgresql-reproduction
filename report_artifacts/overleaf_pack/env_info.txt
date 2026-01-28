@@ -1,0 +1,24 @@
+CPU:
+CPU(s):                             12
+On-line CPU(s) list:                0-11
+Model name:                         Intel(R) Xeon(R) CPU E5-1650 v4 @ 3.60GHz
+Thread(s) per core:                 2
+Socket(s):                          1
+NUMA node0 CPU(s):                  0-11
+RAM:
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       8,5Gi       1,4Gi       4,3Gi        21Gi        17Gi
+GPU:
+GPU 0: NVIDIA GeForce RTX 2080 Ti (UUID: GPU-71c818ec-0982-8deb-0643-3508a320eaec)
+OS:
+Distributor ID:	Ubuntu
+Description:	Ubuntu 22.04.4 LTS
+Release:	22.04
+Codename:	jammy
+Docker:
+Docker version 28.2.2, build 28.2.2-0ubuntu1~22.04.1
+Python:
+Python 3.12.2
+Packages:
+torch 2.10.0+cu128
+sklearn 1.8.0

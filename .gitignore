@@ -1,7 +1,21 @@
-*~
-*.bc
-*.o
-*.so
-*\#*
-.clangd
-.ipynb*
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.ipynb_checkpoints/
+
+# Virtualenv / local env
+.venv*/
+venv/
+.env
+
+# Jupyter
+*.ipynb_checkpoints
+
+# OS
+.DS_Store
+
+# Large/temporary
+*.log

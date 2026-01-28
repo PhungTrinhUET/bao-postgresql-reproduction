@@ -139,8 +139,26 @@ def start_server(listen_on, port):
     with socketserver.TCPServer((listen_on, port), BaoJSONHandler) as server:
         server.bao_model = model
         server.serve_forever()
+        
+if __name__ == "__main__":
+    import multiprocessing as mp
+    from config import read_config
 
+    mp.set_start_method("spawn", force=True)
 
+    config = read_config()
+    port = int(config["Port"])
+    listen_on = config["ListenOn"]
+
+    print(f"Listening on {listen_on} port {port}")
+
+    server = mp.Process(target=start_server, args=[listen_on, port])
+
+    print("Spawning server process...")
+    server.start()
+    server.join()
+
+"""
 if __name__ == "__main__":
     from multiprocessing import Process
     from config import read_config
@@ -155,3 +173,4 @@ if __name__ == "__main__":
     
     print("Spawning server process...")
     server.start()
+"""
